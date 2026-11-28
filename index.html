@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bachelor Party | Whitewater Rafting Vote</title>
+<meta name="description" content="Bachelor party whitewater rafting group vote">
+<style>
+:root{
+ --ink:#17211f;--muted:#34413d;--paper:#fbfaf5;--cream:#eee9dc;
+ --green:#27483f;--green2:#365d51;--red:#883f31;--gold:#b38b52;
+ --line:#d8d1c3;--shadow:0 18px 50px rgba(25,35,30,.13)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#dfe5df;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{overflow-x:hidden;isolation:isolate}
+#river-bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%;display:block;background:#163d43;object-fit:cover}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(7,31,34,.08),rgba(7,31,34,.12))}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,24,28,.10),rgba(4,24,28,.32)),radial-gradient(circle at 50% 20%,transparent 0 24%,rgba(0,0,0,.24) 100%)}
+.wrap{max-width:940px;margin:auto;padding:30px 18px 70px}
+.hero{min-height:420px;display:flex;align-items:end;padding:42px 34px;border:1px solid #ffffff36;border-radius:26px;overflow:hidden;color:#fff;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.58)),linear-gradient(135deg,rgba(39,72,63,.55),rgba(136,63,49,.25));box-shadow:var(--shadow)}
+.kicker{text-transform:uppercase;letter-spacing:.19em;font-size:.72rem;font-weight:900;color:#ead8b8}
+h1,h2{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(3rem,10vw,6.5rem);line-height:.88;margin:8px 0 15px;max-width:760px}
+.hero p{max-width:680px;font-size:1.05rem;margin:0;color:#f3f0e8}
+.card{background:rgba(251,250,245,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.62);border-radius:20px;padding:27px;margin-top:18px;box-shadow:0 10px 34px rgba(8,25,27,.22)}
+.card h2{font-size:1.55rem;margin:0 0 4px}.note{color:var(--muted);margin:0 0 18px}
+.name-wrap{display:grid;grid-template-columns:1fr 180px;gap:14px}
+input[type=text]{width:100%;padding:14px 15px;border:1px solid #bdb7ab;border-radius:11px;font-size:1rem;background:#fff}
+.option{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid rgba(96,91,82,.30);border-radius:13px;margin:10px 0;background:rgba(255,254,250,.25);cursor:pointer;transition:.15s}
+.option:hover{transform:translateY(-1px);border-color:#b9a48e;box-shadow:0 4px 14px #2b332d0b}
+.option input{margin-top:4px;accent-color:var(--red);width:18px;height:18px}.option strong{display:block}.option span{display:block;color:var(--muted);font-size:.92rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+button{border:0;border-radius:999px;padding:14px 22px;font-weight:900;cursor:pointer;font-size:1rem}
+.primary{background:var(--red);color:#fff;box-shadow:0 7px 20px #883f3138}.secondary{background:#e5e1d8;color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+#status{display:none;margin-top:16px;padding:13px 15px;border-radius:11px}.ok{display:block!important;background:#e4eee9;color:#254a40}.err{display:block!important;background:#f4e3df;color:#7b3026}
+.success{display:none;text-align:center;padding:45px 25px}.success.show{display:block}
+.success .mark{font-size:3rem}.success h2{font-size:2.2rem}.small{color:var(--muted);font-size:.88rem}
+.footer{text-align:center;color:#f2efe7;font-size:.8rem;margin-top:24px}
+@media(max-width:650px){.hero{min-height:380px;padding:30px 23px}.card{padding:21px 18px}.name-wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<video id="river-bg" autoplay muted loop playsinline aria-hidden="true" src="https://www.pexels.com/download/video/20597719/"></video>
+<div class="wrap"><div style="padding:10px;background:#fff9;border-radius:12px;margin-bottom:12px">Background preview · 4 <label style="display:block">If video does not load, <a href="https://www.pexels.com/video/20597719/" target="_blank" rel="noopener">get the original clip</a> and select it here: <input type="file" accept="video/*" id="localClip"></label><span id="videoStatus"></span></div>
+<section class="hero">
+<div>
+<div class="kicker">Bachelor Party • Group Decision</div>
+<h1>Whitewater<br>Rafting</h1>
+<p><strong>Brandon Rutan &amp; Adelyn</strong> • Wedding 05/14/2027</p>
+<p style="margin-top:10px">Help us decide the rafting trip for Brandon's bachelor party. Your answers will be combined so we can find the best overall river experience for the group.</p>
+</div>
+</section>
+
+<form id="voteForm">
+<section class="card">
+<h2>Who's voting?</h2><p class="note">Your name is required so we know whose vote we're looking at.</p>
+<input id="name" type="text" maxlength="80" placeholder="Your name" required>
+</section>
+
+<section class="card">
+<h2>1. What kind of trip do you want?</h2><p class="note">Choose one.</p>
+<label class="option"><input type="radio" name="trip" value="Big Adventure" required><div><strong>Big Adventure</strong><span>Serious whitewater, bigger rapids, adrenaline, and a trip we'll talk about afterward.</span></div></label>
+<label class="option"><input type="radio" name="trip" value="Balanced Adventure"><div><strong>Balanced Adventure</strong><span>Exciting Class III–IV water with a good mix of adrenaline, scenery, fun, and accessibility.</span></div></label>
+<label class="option"><input type="radio" name="trip" value="Scenic & Fun"><div><strong>Scenic & Fun</strong><span>Beautiful scenery and enjoyable rapids without making the entire trip about intensity.</span></div></label>
+<label class="option"><input type="radio" name="trip" value="Maximum Thrill"><div><strong>Maximum Thrill</strong><span>The biggest and most challenging whitewater that is reasonably appropriate for the group.</span></div></label>
+<label class="option"><input type="radio" name="trip" value="Everyone-Friendly"><div><strong>Everyone-Friendly</strong><span>Prioritize a trip the entire group can comfortably enjoy.</span></div></label>
+</section>
+
+<section class="card">
+<h2>2. How long should the trip be?</h2><p class="note">Choose one.</p>
+<label class="option"><input type="radio" name="length" value="Half day" required><div><strong>Half day</strong></div></label>
+<label class="option"><input type="radio" name="length" value="Full day"><div><strong>Full day</strong></div></label>
+<label class="option"><input type="radio" name="length" value="1 night / 2 days"><div><strong>1 night / 2 days</strong></div></label>
+<label class="option"><input type="radio" name="length" value="2+ nights / multi-day"><div><strong>2+ nights / multi-day</strong></div></label>
+<label class="option"><input type="radio" name="length" value="Best overall experience"><div><strong>Whatever gives us the best overall experience</strong></div></label>
+</section>
+
+<section class="card">
+<h2>3. When would you prefer to go?</h2><p class="note">Choose one. Every option is before the 05/14/2027 wedding.</p>
+<label class="option"><input type="radio" name="season" value="April 1–15" required><div><strong>April 1–15</strong><span>Earlier spring option with cooler conditions and generally lower river flows.</span></div></label>
+<label class="option"><input type="radio" name="season" value="April 16–30"><div><strong>April 16–30</strong><span>Late-April option with a little more spring runoff and more flexibility before the wedding.</span></div></label>
+<label class="option"><input type="radio" name="season" value="May 1–7"><div><strong>May 1–7</strong><span>Early-May window — the strongest option if bigger spring whitewater is the priority.</span></div></label>
+<label class="option"><input type="radio" name="season" value="May 8–13"><div><strong>May 8–13</strong><span>Closest to the wedding, but still within the spring rafting window.</span></div></label>
+<label class="option"><input type="radio" name="season" value="I’m flexible — choose the best conditions"><div><strong>I’m flexible — choose the best conditions</strong><span>Let river conditions and the best overall trip determine the date.</span></div></label>
+</section>
+
+<section class="card">
+<h2>4. How intense should the whitewater be?</h2><p class="note">Choose one.</p>
+<label class="option"><input type="radio" name="intensity" value="1" required><div><strong>1 — Mostly here for the experience</strong></div></label>
+<label class="option"><input type="radio" name="intensity" value="2"><div><strong>2 — Some exciting rapids</strong></div></label>
+<label class="option"><input type="radio" name="intensity" value="3"><div><strong>3 — Legitimate whitewater</strong></div></label>
+<label class="option"><input type="radio" name="intensity" value="4"><div><strong>4 — Challenging Class III–IV</strong></div></label>
+<label class="option"><input type="radio" name="intensity" value="5"><div><strong>5 — Biggest reasonably doable rapids</strong></div></label>
+</section>
+
+<section class="card">
+<h2>5. What are you comfortable spending?</h2><p class="note">Choose one.</p>
+<label class="option"><input type="radio" name="budget" value="Under $150" required><div><strong>Under $150</strong></div></label>
+<label class="option"><input type="radio" name="budget" value="$150–250"><div><strong>$150–250</strong></div></label>
+<label class="option"><input type="radio" name="budget" value="$250–400"><div><strong>$250–400</strong></div></label>
+<label class="option"><input type="radio" name="budget" value="$400–600"><div><strong>$400–600</strong></div></label>
+<label class="option"><input type="radio" name="budget" value="$600+"><div><strong>$600+ if it is genuinely worth it</strong></div></label>
+</section>
+
+<section class="card">
+<h2>6. How far are you willing to travel?</h2><p class="note">Choose one.</p>
+<label class="option"><input type="radio" name="travel" value="Utah only" required><div><strong>Stay in Utah</strong></div></label>
+<label class="option"><input type="radio" name="travel" value="Within ~4 hours"><div><strong>Within ~4 hours</strong></div></label>
+<label class="option"><input type="radio" name="travel" value="Within ~6 hours"><div><strong>Within ~6 hours</strong></div></label>
+<label class="option"><input type="radio" name="travel" value="Farther for a better trip"><div><strong>I'll travel farther for a significantly better trip</strong></div></label>
+<label class="option"><input type="radio" name="travel" value="Distance doesn't matter"><div><strong>Distance doesn't matter if the trip is worth it</strong></div></label>
+</section>
+
+<section class="card">
+<h2>7. What matters most?</h2><p class="note">Choose exactly 3.</p>
+<div id="priorities">
+<label class="option"><input type="checkbox" name="priority" value="Scenery"><div><strong>Scenery</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Whitewater / rapids"><div><strong>Whitewater / rapids</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Adrenaline"><div><strong>Adrenaline</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Camping / overnight"><div><strong>Camping / overnight experience</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Price"><div><strong>Price</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Travel time"><div><strong>Reasonable travel time</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Bachelor-party atmosphere"><div><strong>Overall bachelor-party atmosphere</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Group accessibility"><div><strong>Something the entire group can enjoy</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Scenic / memorable experience"><div><strong>Epic scenery / memorable experience</strong></div></label>
+<label class="option"><input type="checkbox" name="priority" value="Unique destination"><div><strong>Unique destination</strong></div></label>
+</div>
+</section>
+
+<section class="card">
+<h2>8. If you could choose only one...</h2><p class="note">What should be the single biggest priority?</p>
+<label class="option"><input type="radio" name="final" value="Maximum adventure" required><div><strong>Maximum adventure</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Best overall balance"><div><strong>Best overall balance</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Best scenery"><div><strong>Best scenery</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Best value"><div><strong>Best value</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Best bachelor-party experience"><div><strong>Best bachelor-party experience</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Biggest / most impressive whitewater"><div><strong>Biggest / most impressive whitewater</strong></div></label>
+<label class="option"><input type="radio" name="final" value="Easiest for the whole group"><div><strong>Easiest trip for the whole group</strong></div></label>
+</section>
+
+<section class="card">
+<h2>Anything else?</h2><p class="note">Optional. Tell us something you really want — or don't want — included.</p>
+<input id="notes" type="text" maxlength="300" placeholder="Optional comments">
+<div class="actions"><button class="primary" id="finish" type="submit">Finish & Submit My Vote</button><button class="secondary" type="reset">Clear</button></div>
+<div id="status"></div>
+</section>
+</form>
+
+<section id="success" class="card success">
+<div class="mark">✓</div>
+<h2>Vote submitted.</h2>
+<p id="thanks"></p>
+<p class="small">Your choices have been recorded. We'll use the group's results to narrow down the best river, dates, and overall experience.</p>
+</section>
+<div class="footer">Bachelor Party Whitewater Rafting • Group Vote</div>
+</div>
+
+<script>
+const video=document.getElementById('river-bg'); const vs=document.getElementById('videoStatus'); video.addEventListener('error',()=>vs.textContent='Remote video unavailable. Select the original video file above.'); document.getElementById('localClip').addEventListener('change',e=>{if(e.target.files[0]){video.src=URL.createObjectURL(e.target.files[0]);video.play().catch(()=>{});vs.textContent='';}});
+const SCRIPT_URL="PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const form=document.getElementById("voteForm"), status=document.getElementById("status");
+const checks=[...document.querySelectorAll('input[name="priority"]')];
+checks.forEach(c=>c.addEventListener("change",()=>{
+ const n=checks.filter(x=>x.checked).length;
+ if(n>3){c.checked=false;show("Choose exactly 3 priorities.","err")}
+}));
+function show(t,c){status.textContent=t;status.className=c;status.style.display="block"}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(checks.filter(x=>x.checked).length!==3){show("Please choose exactly 3 priorities.","err");return}
+ if(SCRIPT_URL.includes("PASTE_")){show("The voting page is ready, but the Gmail connection still needs to be added. Follow the setup instructions in README.md.","err");return}
+ const data={
+  name:document.getElementById("name").value.trim(),
+  trip:document.querySelector('input[name="trip"]:checked').value,
+  length:document.querySelector('input[name="length"]:checked').value,
+  intensity:document.querySelector('input[name="intensity"]:checked').value,
+  budget:document.querySelector('input[name="budget"]:checked').value,
+  travel:document.querySelector('input[name="travel"]:checked').value,
+  priorities:checks.filter(x=>x.checked).map(x=>x.value),
+  finalPriority:document.querySelector('input[name="final"]:checked').value,
+  notes:document.getElementById("notes").value.trim()
+ };
+ const btn=document.getElementById("finish");btn.disabled=true;btn.textContent="Submitting…";
+ try{
+  const r=await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+  form.style.display="none";document.getElementById("success").classList.add("show");
+  document.getElementById("thanks").textContent=`Thanks, ${data.name}. Your vote has been sent to the organizer.`;
+ }catch(err){btn.disabled=false;btn.textContent="Finish & Submit My Vote";show("We couldn't send the vote. Please try again.","err")}
+});
+
+</script>
+</body>
+</html>
